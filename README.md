@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Modern Interactive Portfolio & DevStudio
 
 Build your own personal portfolio website with HTML, CSS and JavaScript, and put it live on the internet by the end of the month.
@@ -82,3 +83,7 @@ This project is open source and available under the [MIT License](LICENSE).
 ---
 
 ⭐ **If you like this project, please give it a star!**
+=======
+# portfolio-website
+A personal portfolio website built with HTML5, CSS3, JAVASCRIPT
+>>>>>>> b06423df037ce7962e29a2f2365b6417a9dbadcd
