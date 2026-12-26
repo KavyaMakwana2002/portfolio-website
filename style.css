@@ -1,20 +1,27 @@
 /* ============================================================
-   Editorial Palette — Warm Obsidian & Champagne Brass
+   Warm Editorial Palette — Deep Espresso & Burnished Copper
    Zero Blue / Zero Purple
    ============================================================ */
 :root {
-    --bg: #0c0b0a;
-    --bg-elevated: #141311;
-    --bg-hover: #1c1a17;
-    --border: rgba(242, 237, 228, 0.11);
-    --border-strong: rgba(242, 237, 228, 0.24);
-    --text: #f2ede4;
-    --text-muted: #9e978c;
-    --text-faint: #6c665d;
-    --accent: #d4a373;
-    --accent-hover: #e2b88d;
-    --accent-soft: rgba(212, 163, 115, 0.1);
-    --header-bg: rgba(12, 11, 10, 0.84);
+    --bg: #0e0d0c;
+    --bg-card: #161412;
+    --bg-card-alt: #1d1a17;
+    --border: rgba(244, 238, 228, 0.1);
+    --border-strong: rgba(244, 238, 228, 0.22);
+    --text: #f4eee4;
+    --text-muted: #a29a8e;
+    --text-faint: #6f685e;
+    --accent: #d49b63;
+    --accent-strong: #e2ae79;
+    --accent-soft: rgba(212, 155, 99, 0.11);
+    --sage: #8da17e;
+
+    /* Capsule Navbar (matches frosted light pill in dark mode) */
+    --dock-bg: rgba(235, 232, 226, 0.92);
+    --dock-text: #4b4741;
+    --dock-active-text: #161412;
+    --dock-active-bg: rgba(22, 20, 18, 0.08);
+    --dock-border: rgba(255, 255, 255, 0.45);
 
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-serif: 'Instrument Serif', Georgia, serif;
@@ -22,18 +29,24 @@
 }
 
 body.light-theme {
-    --bg: #f4f1ea;
-    --bg-elevated: #ebe6dc;
-    --bg-hover: #e3ddd0;
-    --border: rgba(20, 19, 17, 0.12);
-    --border-strong: rgba(20, 19, 17, 0.28);
-    --text: #151412;
-    --text-muted: #5c574f;
-    --text-faint: #847e73;
-    --accent: #9e542a;
-    --accent-hover: #7f401d;
-    --accent-soft: rgba(158, 84, 42, 0.09);
-    --header-bg: rgba(244, 241, 234, 0.86);
+    --bg: #f6f3ec;
+    --bg-card: #ffffff;
+    --bg-card-alt: #ede8de;
+    --border: rgba(23, 22, 20, 0.1);
+    --border-strong: rgba(23, 22, 20, 0.22);
+    --text: #171614;
+    --text-muted: #5d574e;
+    --text-faint: #867f75;
+    --accent: #a45328;
+    --accent-strong: #87401a;
+    --accent-soft: rgba(164, 83, 40, 0.09);
+    --sage: #556b47;
+
+    --dock-bg: rgba(26, 24, 22, 0.92);
+    --dock-text: #c2bbb0;
+    --dock-active-text: #f4eee4;
+    --dock-active-bg: rgba(244, 238, 228, 0.12);
+    --dock-border: rgba(255, 255, 255, 0.12);
 }
 
 *,
@@ -55,19 +68,16 @@ body {
     transition: background-color 0.35s ease, color 0.35s ease;
 }
 
-/* Subtle paper grain overlay for handcrafted editorial feel */
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 9990;
-    opacity: 0.025;
-    background-image: radial-gradient(var(--text) 0.6px, transparent 0.6px);
-    background-size: 16px 16px;
+/* Subtle architectural grid background (warm hairline, fades cleanly) */
+.bg-architectural-grid {
+    background-image:
+        linear-gradient(to right, rgba(212, 155, 99, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 155, 99, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
 }
 
-/* Typography helpers */
 .font-serif-display {
     font-family: var(--font-serif);
 }
@@ -83,13 +93,13 @@ body::before {
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background-color: #0c0b0a;
-    color: #f2ede4;
+    background-color: #0e0d0c;
+    color: #f4eee4;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    transition: transform 0.75s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.55s ease;
+    transition: transform 0.7s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.5s ease;
 }
 
 #preloader.curtain-up {
@@ -101,130 +111,169 @@ body::before {
 .preloader-line {
     width: 0;
     height: 1px;
-    background-color: #d4a373;
-    margin-top: 1.1rem;
-    transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    background-color: #d49b63;
+    margin-top: 1rem;
+    transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .preloader-line.expand {
-    width: 160px;
+    width: 150px;
 }
 
 /* ============================================================
-   Sticky Minimal Header
+   Cards, Pills & Buttons
    ============================================================ */
-.site-nav {
-    background-color: var(--header-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-}
-
-.nav-link {
-    position: relative;
-    color: var(--text-muted);
-    transition: color 0.2s ease;
-}
-
-.nav-link::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -4px;
-    width: 0%;
-    height: 1px;
-    background-color: var(--accent);
-    transition: width 0.25s ease;
-}
-
-.nav-link:hover,
-.nav-link.active {
-    color: var(--text);
-}
-
-.nav-link:hover::after,
-.nav-link.active::after {
-    width: 100%;
-}
-
-/* ============================================================
-   Buttons & Links
-   ============================================================ */
-.btn-editorial-primary {
-    background-color: var(--text);
-    color: var(--bg);
-    transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
-}
-
-.btn-editorial-primary:hover {
-    background-color: var(--accent);
-    color: #0c0b0a;
-    transform: translateY(-1px);
-}
-
-.btn-editorial-outline {
-    border: 1px solid var(--border-strong);
-    color: var(--text);
-    background-color: transparent;
-    transition: border-color 0.25s ease, background-color 0.25s ease;
-}
-
-.btn-editorial-outline:hover {
-    border-color: var(--accent);
-    background-color: var(--accent-soft);
-}
-
-/* ============================================================
-   Editorial Surface & Index Rows
-   ============================================================ */
-.editorial-panel {
-    background-color: var(--bg-elevated);
+.surface-card {
+    background-color: var(--bg-card);
     border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    transition: transform 0.28s ease, border-color 0.28s ease, background-color 0.28s ease, box-shadow 0.28s ease;
 }
 
-.project-row {
-    border-bottom: 1px solid var(--border);
-    transition: background-color 0.25s ease, padding-left 0.25s ease, border-color 0.25s ease;
+.surface-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.45);
 }
 
-.project-row:first-child {
-    border-top: 1px solid var(--border);
+.project-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    transition: transform 0.28s ease, border-color 0.28s ease, background-color 0.28s ease;
 }
 
-.project-row:hover {
-    background-color: var(--bg-hover);
-    border-bottom-color: var(--border-strong);
+.project-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    background-color: var(--bg-card-alt);
 }
 
-.project-row:hover .project-arrow {
+.project-card:hover .project-arrow {
     transform: translate(3px, -3px);
     color: var(--accent);
 }
 
-.project-row:hover .project-name {
-    color: var(--accent);
-}
-
-.project-name {
+.project-title {
     overflow-wrap: anywhere;
     word-break: break-word;
-    transition: color 0.25s ease;
 }
 
 .project-arrow {
     transition: transform 0.25s ease, color 0.25s ease;
 }
 
-/* Underline Form Inputs */
+.skill-chip {
+    background-color: var(--bg-card-alt);
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    padding: 0.38rem 0.9rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text);
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.skill-chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.btn-primary {
+    background-color: var(--accent);
+    color: #0e0d0c;
+    font-weight: 600;
+    border-radius: 9999px;
+    transition: background-color 0.22s ease, transform 0.22s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-strong);
+    transform: translateY(-1px);
+}
+
+.btn-outline {
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    border-radius: 9999px;
+    transition: border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.btn-outline:hover {
+    border-color: var(--accent);
+    background-color: var(--accent-soft);
+}
+
+/* ============================================================
+   Floating Capsule Bottom Navbar (Matches User Screenshot)
+   ============================================================ */
+.capsule-dock {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    background-color: var(--dock-bg);
+    border: 1px solid var(--dock-border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 9999px;
+    padding: 0.45rem 0.9rem;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+.dock-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    padding: 0.42rem 0.85rem;
+    border-radius: 9999px;
+    color: var(--dock-text);
+    text-decoration: none;
+    transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.dock-link:hover,
+.dock-link.active {
+    color: var(--dock-active-text);
+    background-color: var(--dock-active-bg);
+}
+
+.dock-link:hover {
+    transform: translateY(-1px);
+}
+
+.dock-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.01em;
+}
+
+@media (max-width: 540px) {
+    .capsule-dock {
+        padding: 0.4rem 0.55rem;
+        gap: 0.05rem;
+    }
+
+    .dock-link {
+        padding: 0.4rem 0.55rem;
+    }
+
+    .dock-label {
+        font-size: 0.62rem;
+    }
+}
+
+/* Form Inputs */
 .editorial-input {
     width: 100%;
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid var(--border-strong);
+    background-color: var(--bg-card-alt);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
     color: var(--text);
-    padding: 0.75rem 0;
-    font-size: 0.95rem;
-    transition: border-color 0.25s ease;
+    padding: 0.75rem 1rem;
+    font-size: 0.92rem;
+    transition: border-color 0.22s ease;
 }
 
 .editorial-input::placeholder {
@@ -233,7 +282,7 @@ body::before {
 
 .editorial-input:focus {
     outline: none;
-    border-bottom-color: var(--accent);
+    border-color: var(--accent);
 }
 
 /* Scroll Reveal */
