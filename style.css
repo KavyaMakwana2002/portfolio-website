@@ -1,0 +1,249 @@
+/* ============================================================
+   Editorial Palette — Warm Obsidian & Champagne Brass
+   Zero Blue / Zero Purple
+   ============================================================ */
+:root {
+    --bg: #0c0b0a;
+    --bg-elevated: #141311;
+    --bg-hover: #1c1a17;
+    --border: rgba(242, 237, 228, 0.11);
+    --border-strong: rgba(242, 237, 228, 0.24);
+    --text: #f2ede4;
+    --text-muted: #9e978c;
+    --text-faint: #6c665d;
+    --accent: #d4a373;
+    --accent-hover: #e2b88d;
+    --accent-soft: rgba(212, 163, 115, 0.1);
+    --header-bg: rgba(12, 11, 10, 0.84);
+
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-serif: 'Instrument Serif', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+body.light-theme {
+    --bg: #f4f1ea;
+    --bg-elevated: #ebe6dc;
+    --bg-hover: #e3ddd0;
+    --border: rgba(20, 19, 17, 0.12);
+    --border-strong: rgba(20, 19, 17, 0.28);
+    --text: #151412;
+    --text-muted: #5c574f;
+    --text-faint: #847e73;
+    --accent: #9e542a;
+    --accent-hover: #7f401d;
+    --accent-soft: rgba(158, 84, 42, 0.09);
+    --header-bg: rgba(244, 241, 234, 0.86);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* Subtle paper grain overlay for handcrafted editorial feel */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9990;
+    opacity: 0.025;
+    background-image: radial-gradient(var(--text) 0.6px, transparent 0.6px);
+    background-size: 16px 16px;
+}
+
+/* Typography helpers */
+.font-serif-display {
+    font-family: var(--font-serif);
+}
+
+.font-mono-label {
+    font-family: var(--font-mono);
+}
+
+/* ============================================================
+   Minimal Editorial Curtain Preloader
+   ============================================================ */
+#preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: #0c0b0a;
+    color: #f2ede4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.75s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.55s ease;
+}
+
+#preloader.curtain-up {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.preloader-line {
+    width: 0;
+    height: 1px;
+    background-color: #d4a373;
+    margin-top: 1.1rem;
+    transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.preloader-line.expand {
+    width: 160px;
+}
+
+/* ============================================================
+   Sticky Minimal Header
+   ============================================================ */
+.site-nav {
+    background-color: var(--header-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-link {
+    position: relative;
+    color: var(--text-muted);
+    transition: color 0.2s ease;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0%;
+    height: 1px;
+    background-color: var(--accent);
+    transition: width 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--text);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* ============================================================
+   Buttons & Links
+   ============================================================ */
+.btn-editorial-primary {
+    background-color: var(--text);
+    color: var(--bg);
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.btn-editorial-primary:hover {
+    background-color: var(--accent);
+    color: #0c0b0a;
+    transform: translateY(-1px);
+}
+
+.btn-editorial-outline {
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    background-color: transparent;
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.btn-editorial-outline:hover {
+    border-color: var(--accent);
+    background-color: var(--accent-soft);
+}
+
+/* ============================================================
+   Editorial Surface & Index Rows
+   ============================================================ */
+.editorial-panel {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border);
+}
+
+.project-row {
+    border-bottom: 1px solid var(--border);
+    transition: background-color 0.25s ease, padding-left 0.25s ease, border-color 0.25s ease;
+}
+
+.project-row:first-child {
+    border-top: 1px solid var(--border);
+}
+
+.project-row:hover {
+    background-color: var(--bg-hover);
+    border-bottom-color: var(--border-strong);
+}
+
+.project-row:hover .project-arrow {
+    transform: translate(3px, -3px);
+    color: var(--accent);
+}
+
+.project-row:hover .project-name {
+    color: var(--accent);
+}
+
+.project-name {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    transition: color 0.25s ease;
+}
+
+.project-arrow {
+    transition: transform 0.25s ease, color 0.25s ease;
+}
+
+/* Underline Form Inputs */
+.editorial-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border-strong);
+    color: var(--text);
+    padding: 0.75rem 0;
+    font-size: 0.95rem;
+    transition: border-color 0.25s ease;
+}
+
+.editorial-input::placeholder {
+    color: var(--text-faint);
+}
+
+.editorial-input:focus {
+    outline: none;
+    border-bottom-color: var(--accent);
+}
+
+/* Scroll Reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
