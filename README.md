@@ -1,7 +1,7 @@
 # Kavya Makwana | Portfolio
 
-A modern, dark-themed personal portfolio website inspired by [piyushraval.com](https://piyushraval.com/).  
-Built with **HTML5, CSS3, and JavaScript** — fully responsive with smooth scrolling, star field background, and glassmorphism design.
+A modern, editorial multi-page personal portfolio website for **Kavya Makwana** (BCA Hons. student at Ganpat University).
+Built with **HTML5, Tailwind CSS, CSS3, and JavaScript** — featuring a warm dark/light theme toggle, minimalist curtain preloader, and a floating capsule navigation dock.
 
 🔗 **Live Demo:** _(Add your GitHub Pages link here)_  
 📸 **Preview:** _Add a screenshot of your homepage here_
@@ -10,16 +10,15 @@ Built with **HTML5, CSS3, and JavaScript** — fully responsive with smooth scro
 
 ## ✨ Features
 
-- **Dark theme** with purple accent colors (like piyushraval.com)
-- **Star field animated background**
-- Hero section with name, tagline, tech chips, and CTA buttons
-- About Me section with profile card, development philosophy, and stats
-- Projects section with image cards and GitHub links
-- Contact section with details + working contact form
-- Footer with navigation, contact info, and newsletter signup
-- Fully responsive (mobile-friendly)
-- Glassmorphism cards with hover effects
-- Smooth scrolling between sections
+- **Multi-page Architecture** with dedicated pages for Home, About, Skills, Projects, Awards, and Contact
+- **Floating Capsule Bottom Navbar** with outline icons and active page indicator
+- **Dark & Light Theme Toggle** (Deep Espresso / Warm Paper) persisted via `localStorage`
+- **Minimal Curtain Preloader** and smooth page-fade / scroll-reveal transitions
+- **Circular Outline Social Buttons** for GitHub and LinkedIn
+- **6 Academic & Technical Projects** linked to GitHub
+- **Achievements & Certifications** showcase (including SSIP Grand Finalist & verified certificate codes)
+- **Contact Page** with direct details and interactive message form
+- **Fully Responsive** across desktop, tablet, and mobile devices
 
 ---
 
@@ -27,9 +26,10 @@ Built with **HTML5, CSS3, and JavaScript** — fully responsive with smooth scro
 
 | Category | Technology |
 |----------|------------|
-| Frontend | HTML5, CSS3, JavaScript |
-| Styling | Custom CSS (no framework) |
-| Fonts | Inter, Plus Jakarta Sans (Google Fonts) |
+| Markup | HTML5 (Semantic & Multi-page) |
+| Styling | Tailwind CSS (CDN) & Custom CSS3 Variables |
+| Interactivity | Vanilla JavaScript (ES6+) |
+| Fonts | Instrument Serif, Plus Jakarta Sans, JetBrains Mono (Google Fonts) |
 | Hosting | GitHub Pages (recommended) |
 
 ---
@@ -37,17 +37,17 @@ Built with **HTML5, CSS3, and JavaScript** — fully responsive with smooth scro
 ## 📁 Project Structure
 
 ```
-Portfolio/
+My_Portfolio/
 │
-├── index.html        # Main HTML file (single page with all sections)
-├── style.css         # Stylesheet
-├── README.md         # Project documentation
-│
-└── images/           # Image assets
-    ├── profile.jpg
-    ├── project1.png
-    ├── project2.png
-    └── project3.png
+├── index.html        # Home page (preloader, hero & overview)
+├── about.html        # Profile summary, roles & academic qualification
+├── skills.html       # Technical skills & teamwork experience
+├── projects.html     # Academic & technical projects showcase
+├── awards.html       # SSIP Grand Finalist & verified certifications
+├── contact.html      # Contact details & message form
+├── style.css         # Theme variables, editorial layout & capsule dock styles
+├── script.js         # Preloader, theme persistence, scroll reveal & form handling
+└── README.md         # Project documentation
 ```
 
 ---
@@ -61,7 +61,7 @@ cd portfolio-website
 ```
 
 ### 2. Open locally
-Just open `index.html` in your browser:
+Open `index.html` in your browser:
 
 ```bash
 # On Windows
@@ -71,21 +71,22 @@ start index.html
 ```
 
 ### 3. Customize
-- Edit `index.html` to update your name, bio, projects, contact details, and social links
-- Edit `style.css` to change colors, fonts, spacing, and layout
-- Replace images in the `images/` folder with your own
+- Edit the HTML pages (`index.html`, `about.html`, `skills.html`, `projects.html`, `awards.html`, `contact.html`) to update content
+- Edit `style.css` to adjust CSS variables, colors, typography, and spacing
+- Edit `script.js` to customize preloader timing, theme behavior, or form handling
 
 ---
 
-## 📸 Sections Included
+## 📸 Pages Included
 
-| Section | Description |
-|---------|-------------|
-| **Hero** | Name, tagline, tech skill chips, Explore My Work / Let's Connect buttons |
-| **About Me** | Personal profile, development philosophy, professional approach, project stats |
-| **Projects** | Project cards with images, categories, and GitHub links |
-| **Contact** | Contact details (email, phone, location) + contact form |
-| **Footer** | Navigation, contact info, newsletter signup, social links |
+| Page | Description |
+|------|-------------|
+| **Home (`index.html`)** | Curtain preloader, editorial hero intro, and quick overview cards |
+| **About (`about.html`)** | Profile summary, roles & responsibilities, and academic qualifications |
+| **Skills (`skills.html`)** | Programming languages, web technologies, database, and spoken languages |
+| **Projects (`projects.html`)** | Six academic & technical projects with GitHub links |
+| **Awards (`awards.html`)** | SSIP Grand Finalist recognition and verified certifications |
+| **Contact (`contact.html`)** | Direct contact details (email, phone, location) and message form |
 
 ---
 
@@ -100,17 +101,10 @@ start index.html
 
 ---
 
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
----
-
 ## 🙏 Acknowledgements
 
-- Design inspired by [piyushraval.com](https://piyushraval.com/)
 - Fonts from [Google Fonts](https://fonts.google.com)
-- Built with ❤️ using HTML, CSS & JavaScript
+- Built using HTML5, Tailwind CSS, CSS3 & JavaScript
 
 ---
 
