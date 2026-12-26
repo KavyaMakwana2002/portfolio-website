@@ -6,25 +6,18 @@
     <meta name="description" content="Kavya Makwana — BCA (Hons.) Student at Ganpat University | Personal Portfolio">
     <title>Kavya Makwana | Portfolio</title>
 
-    <!-- Editorial Typography: Instrument Serif + Plus Jakarta Sans + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Custom Theme Variables & Capsule Dock Styles -->
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="antialiased relative">
+<body class="antialiased relative min-h-screen flex flex-col justify-between" id="top">
+    <script>if (localStorage.getItem("portfolio-theme") === "light") document.body.classList.add("light-theme");</script>
 
-    <!-- Architectural Hairline Grid Backdrop -->
     <div class="bg-architectural-grid fixed inset-0 pointer-events-none z-0" aria-hidden="true"></div>
 
-    <!-- ============================================================
-         Minimal Curtain Preloader
-         ============================================================ -->
+    <!-- Minimal Curtain Preloader -->
     <div id="preloader" role="status" aria-label="Loading portfolio">
         <p class="font-mono-label text-[11px] tracking-[0.3em] uppercase text-[#a29a8e] mb-2">Portfolio</p>
         <p class="font-serif-display text-3xl sm:text-4xl tracking-tight text-[#f4eee4]">
@@ -33,25 +26,30 @@
         <div id="preloader-line" class="preloader-line"></div>
     </div>
 
-    <!-- ============================================================
-         Minimal Top Utility Bar
-         ============================================================ -->
-    <div class="relative z-10 max-w-6xl mx-auto px-6 sm:px-10 pt-6 flex items-center justify-between gap-4">
-        <a href="#home" class="flex items-center gap-2.5">
+    <!-- Top Utility Bar -->
+    <div class="relative z-10 w-full max-w-6xl mx-auto px-6 sm:px-10 pt-6 flex items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2.5">
             <span class="w-2 h-2 rounded-full bg-[var(--sage)]" aria-hidden="true"></span>
             <span class="font-mono-label text-xs tracking-wider uppercase text-[var(--text-muted)]">
                 Jam Khambhaliya, Dwarka
             </span>
         </a>
 
-        <div class="flex items-center gap-4 text-xs font-mono-label uppercase tracking-wider">
-            <a href="https://github.com/KavyaMakwana2002" target="_blank" rel="noopener noreferrer"
-               class="hidden sm:inline-block text-[var(--text-muted)] hover:text-[var(--accent)] transition">
-                GitHub &nearr;
+        <div class="flex items-center gap-3 text-xs font-mono-label uppercase tracking-wider">
+            <a href="https://github.com/KavyaMakwana2002" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile"
+               class="social-circle-btn">
+                <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                    <path d="M9 18c-4.51 2-5-2-7-2"/>
+                </svg>
             </a>
-            <a href="https://linkedin.com/in/kavya-makwana-21a69a368" target="_blank" rel="noopener noreferrer"
-               class="hidden sm:inline-block text-[var(--text-muted)] hover:text-[var(--accent)] transition">
-                LinkedIn &nearr;
+            <a href="https://linkedin.com/in/kavya-makwana-21a69a368" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile"
+               class="social-circle-btn social-circle-btn--linkedin">
+                <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                    <rect width="4" height="12" x="2" y="9"/>
+                    <circle cx="4" cy="4" r="2"/>
+                </svg>
             </a>
             <button id="theme-toggle" type="button" aria-label="Toggle Light or Dark theme"
                     class="px-3.5 py-1.5 rounded-full border border-[var(--border-strong)] text-[var(--text)] hover:border-[var(--accent)] transition cursor-pointer">
@@ -60,10 +58,8 @@
         </div>
     </div>
 
-    <!-- ============================================================
-         Hero Header
-         ============================================================ -->
-    <header id="home" class="relative z-10 max-w-6xl mx-auto px-6 sm:px-10 pt-14 sm:pt-20 pb-20">
+    <!-- Hero Header -->
+    <header class="relative z-10 w-full max-w-6xl mx-auto px-6 sm:px-10 pt-14 sm:pt-20 pb-16 flex-1 flex flex-col justify-center">
         <div class="max-w-4xl space-y-7">
             <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-card)] text-xs font-mono-label tracking-wider uppercase text-[var(--accent)]">
                 <span>BCA (Hons.) Student &middot; Ganpat University</span>
@@ -78,517 +74,87 @@
 
             <p class="text-base sm:text-lg text-[var(--text-muted)] max-w-2xl leading-relaxed">
                 BCA (Hons.) student at Ganpat University with a foundation in programming, web technologies,
-                and databases — exploring AI, software, and practical problem-solving through academic
+                and databases &mdash; exploring AI, software, and practical problem-solving through academic
                 projects and hackathons.
             </p>
 
             <div class="flex flex-wrap items-center gap-4 pt-2">
-                <a href="#projects" class="btn-primary px-7 py-3.5 text-sm inline-flex items-center gap-2">
+                <a href="projects.html" class="btn-primary px-7 py-3.5 text-sm inline-flex items-center gap-2">
                     <span>Explore Projects</span>
-                    <span aria-hidden="true">&searr;</span>
+                    <span aria-hidden="true">&rarr;</span>
                 </a>
-                <a href="#contact" class="btn-outline px-7 py-3.5 text-sm font-medium">
+                <a href="contact.html" class="btn-outline px-7 py-3.5 text-sm font-medium">
                     Get in Touch
                 </a>
             </div>
         </div>
 
-        <!-- 3-Column Overview Strip -->
+        <!-- 3-Column Overview Strip linking to separate pages -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-16">
-            <div class="surface-card p-6">
-                <p class="font-mono-label text-[11px] uppercase tracking-[0.2em] text-[var(--text-faint)]">Current Study</p>
-                <p class="text-lg font-semibold mt-2">BCA (Hons.) — Semester 3</p>
+            <a href="about.html" class="surface-card p-6 block group">
+                <p class="font-mono-label text-[11px] uppercase tracking-[0.2em] text-[var(--text-faint)]">01 / Profile</p>
+                <p class="text-lg font-semibold mt-2 group-hover:text-[var(--accent)] transition">BCA (Hons.) &mdash; Semester 3 &rarr;</p>
                 <p class="text-xs text-[var(--text-muted)] mt-1">Acharya Motibhai Patel Institute of Computer Studies, Ganpat University</p>
-            </div>
-            <div class="surface-card p-6">
-                <p class="font-mono-label text-[11px] uppercase tracking-[0.2em] text-[var(--text-faint)]">Recognition</p>
-                <p class="text-lg font-semibold text-[var(--accent)] mt-2">SSIP Grand Finalist</p>
+            </a>
+            <a href="awards.html" class="surface-card p-6 block group">
+                <p class="font-mono-label text-[11px] uppercase tracking-[0.2em] text-[var(--text-faint)]">04 / Recognition</p>
+                <p class="text-lg font-semibold text-[var(--accent)] mt-2">SSIP Grand Finalist &rarr;</p>
                 <p class="text-xs text-[var(--text-muted)] mt-1">Seva First Innovation Challenge, Government of Gujarat</p>
-            </div>
-            <div class="surface-card p-6">
-                <p class="font-mono-label text-[11px] uppercase tracking-[0.2em] text-[var(--text-faint)]">Milestones</p>
-                <p class="text-lg font-semibold mt-2">6 Projects &middot; 6 Certifications</p>
+            </a>
+            <a href="projects.html" class="surface-card p-6 block group">
+                <p class="font-mono-label text-[11px] uppercase tracking-[0.2em] text-[var(--text-faint)]">03 / Work</p>
+                <p class="text-lg font-semibold mt-2 group-hover:text-[var(--accent)] transition">6 Projects &middot; 6 Certifications &rarr;</p>
                 <p class="text-xs text-[var(--text-muted)] mt-1">C, C++, Java, Python, Web Technologies &amp; SQL</p>
-            </div>
+            </a>
         </div>
     </header>
 
-    <!-- ============================================================
-         Main Content
-         ============================================================ -->
-    <main class="relative z-10 max-w-6xl mx-auto px-6 sm:px-10 space-y-24 pb-16">
-
-        <!-- 01. About & Academic Qualification -->
-        <section id="about" class="reveal pt-6" aria-labelledby="about-heading">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-5 border-b border-[var(--border)]">
-                <div>
-                    <p class="font-mono-label text-xs uppercase tracking-[0.2em] text-[var(--accent)] mb-2">01 / About</p>
-                    <h2 id="about-heading" class="font-serif-display text-4xl sm:text-5xl leading-none">
-                        Profile &amp; <span class="italic">Education</span>
-                    </h2>
-                </div>
-                <p class="text-xs font-mono-label uppercase tracking-wider text-[var(--text-faint)]">
-                    Academic Foundation
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Left Profile & Roles Card -->
-                <article class="lg:col-span-5 surface-card p-7 flex flex-col justify-between gap-8">
-                    <div class="space-y-5">
-                        <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-full bg-[var(--accent-soft)] border border-[var(--accent)] text-[var(--accent)] font-serif-display text-2xl flex items-center justify-center shrink-0">
-                                K
-                            </div>
-                            <div>
-                                <h3 class="text-lg font-semibold">Kavya Makwana</h3>
-                                <p class="text-xs font-mono-label text-[var(--text-muted)]">BCA (Hons.) Student</p>
-                            </div>
-                        </div>
-
-                        <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
-                            BCA (Hons.) student at Ganpat University with a foundation in programming, web development,
-                            and database technologies. Has developed multiple software and AI-based academic projects
-                            and explored AI and web development technologies. Interested in applying technical knowledge,
-                            problem-solving, and teamwork to practical challenges.
-                        </p>
-                    </div>
-
-                    <div class="pt-5 border-t border-[var(--border)]">
-                        <h4 class="font-mono-label text-[11px] uppercase tracking-[0.18em] text-[var(--text-faint)] mb-3">
-                            Roles &amp; Responsibilities
-                        </h4>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="skill-chip">Technical Project Teams</span>
-                            <span class="skill-chip">Hackathon Participant</span>
-                            <span class="skill-chip">Project Coordination</span>
-                            <span class="skill-chip">Team Collaboration</span>
-                            <span class="skill-chip">Technical Research</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Right Academic Qualification Cards -->
-                <div class="lg:col-span-7 space-y-4">
-                    <article class="surface-card p-6 border-l-2 border-l-[var(--accent)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div>
-                            <p class="font-mono-label text-[11px] uppercase tracking-wider text-[var(--accent)]">Currently Pursuing</p>
-                            <h3 class="text-lg font-semibold mt-1">Ganpat University</h3>
-                            <p class="text-sm text-[var(--text-muted)] mt-0.5">
-                                Acharya Motibhai Patel Institute of Computer Studies — BCA (Hons.)
-                            </p>
-                        </div>
-                        <span class="font-mono-label text-xs px-3 py-1.5 rounded-full bg-[var(--bg-card-alt)] border border-[var(--border)] shrink-0 self-start sm:self-center">
-                            Sem 3 Completed
-                        </span>
-                    </article>
-
-                    <article class="surface-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div>
-                            <p class="font-mono-label text-[11px] uppercase tracking-wider text-[var(--text-faint)]">Higher Secondary</p>
-                            <h3 class="text-lg font-semibold mt-1">SMO Vaya Boys Higher Secondary School of Commerce</h3>
-                            <p class="text-sm text-[var(--text-muted)] mt-0.5">12th Commerce &middot; 78.43% &middot; PR: 85.33</p>
-                        </div>
-                        <span class="font-mono-label text-xs px-3 py-1.5 rounded-full bg-[var(--bg-card-alt)] border border-[var(--border)] shrink-0 self-start sm:self-center">
-                            2025
-                        </span>
-                    </article>
-
-                    <article class="surface-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div>
-                            <p class="font-mono-label text-[11px] uppercase tracking-wider text-[var(--text-faint)]">Secondary School</p>
-                            <h3 class="text-lg font-semibold mt-1">St. Karve High School</h3>
-                            <p class="text-sm text-[var(--text-muted)] mt-0.5">10th GSEB &middot; 73.50% &middot; PR: 85.84</p>
-                        </div>
-                        <span class="font-mono-label text-xs px-3 py-1.5 rounded-full bg-[var(--bg-card-alt)] border border-[var(--border)] shrink-0 self-start sm:self-center">
-                            2023
-                        </span>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- 02. Technical Skills -->
-        <section id="skills" class="reveal" aria-labelledby="skills-heading">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-5 border-b border-[var(--border)]">
-                <div>
-                    <p class="font-mono-label text-xs uppercase tracking-[0.2em] text-[var(--accent)] mb-2">02 / Capabilities</p>
-                    <h2 id="skills-heading" class="font-serif-display text-4xl sm:text-5xl leading-none">
-                        Technical <span class="italic">Skills</span>
-                    </h2>
-                </div>
-                <p class="text-xs font-mono-label uppercase tracking-wider text-[var(--text-faint)]">
-                    Languages &amp; Tools
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <article class="surface-card p-6 space-y-4">
-                    <h3 class="font-mono-label text-xs uppercase tracking-[0.18em] text-[var(--accent)]">Programming</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="skill-chip">C</span>
-                        <span class="skill-chip">C++</span>
-                        <span class="skill-chip">Java</span>
-                        <span class="skill-chip">Python</span>
-                    </div>
-                </article>
-
-                <article class="surface-card p-6 space-y-4">
-                    <h3 class="font-mono-label text-xs uppercase tracking-[0.18em] text-[var(--accent)]">Web Technologies</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="skill-chip">HTML</span>
-                        <span class="skill-chip">CSS</span>
-                        <span class="skill-chip">Tailwind CSS</span>
-                        <span class="skill-chip">JavaScript</span>
-                    </div>
-                </article>
-
-                <article class="surface-card p-6 space-y-4">
-                    <h3 class="font-mono-label text-xs uppercase tracking-[0.18em] text-[var(--accent)]">Database</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="skill-chip">SQL</span>
-                    </div>
-                </article>
-
-                <article class="surface-card p-6 space-y-4">
-                    <h3 class="font-mono-label text-xs uppercase tracking-[0.18em] text-[var(--accent)]">Languages</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="skill-chip">Gujarati</span>
-                        <span class="skill-chip">Hindi</span>
-                        <span class="skill-chip">English</span>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- 03. Academic & Technical Projects -->
-        <section id="projects" class="reveal" aria-labelledby="projects-heading">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-5 border-b border-[var(--border)]">
-                <div>
-                    <p class="font-mono-label text-xs uppercase tracking-[0.2em] text-[var(--accent)] mb-2">03 / Selected Work</p>
-                    <h2 id="projects-heading" class="font-serif-display text-4xl sm:text-5xl leading-none">
-                        Academic &amp; Technical <span class="italic">Projects</span>
-                    </h2>
-                </div>
-                <a href="https://github.com/KavyaMakwana2002" target="_blank" rel="noopener noreferrer"
-                   class="font-mono-label text-xs uppercase tracking-wider text-[var(--text-muted)] hover:text-[var(--accent)] transition">
-                    github.com/KavyaMakwana2002 &nearr;
-                </a>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <a href="https://github.com/KavyaMakwana2002" target="_blank" rel="noopener noreferrer"
-                   class="project-card p-7 flex flex-col justify-between gap-6">
-                    <div class="flex items-start justify-between gap-4">
-                        <span class="font-mono-label text-xs text-[var(--accent)]">01 / PROJECT</span>
-                        <span class="project-arrow text-lg text-[var(--text-muted)]" aria-hidden="true">&nearr;</span>
-                    </div>
-                    <div>
-                        <h3 class="project-title text-xl sm:text-2xl font-semibold">NagarSathi AI</h3>
-                        <p class="text-xs font-mono-label uppercase tracking-wider text-[var(--text-muted)] mt-2">
-                            Software &amp; AI Academic Project
-                        </p>
-                    </div>
-                </a>
-
-                <a href="https://github.com/KavyaMakwana2002" target="_blank" rel="noopener noreferrer"
-                   class="project-card p-7 flex flex-col justify-between gap-6">
-                    <div class="flex items-start justify-between gap-4">
-                        <span class="font-mono-label text-xs text-[var(--accent)]">02 / PROJECT</span>
-                        <span class="project-arrow text-lg text-[var(--text-muted)]" aria-hidden="true">&nearr;</span>
-                    </div>
-                    <div>
-                        <h3 class="project-title text-xl sm:text-2xl font-semibold">AI_Reading_Mitra</h3>
-                        <p class="text-xs font-mono-label uppercase tracking-wider text-[var(--text-muted)] mt-2">
-                            Software &amp; AI Academic Project
-                        </p>
-                    </div>
-                </a>
-
-                <a href="https://github.com/KavyaMakwana2002" target="_blank" rel="noopener noreferrer"
-                   class="project-card p-7 flex flex-col justify-between gap-6">
-                    <div class="flex items-start justify-between gap-4">
-                        <span class="font-mono-label text-xs text-[var(--accent)]">03 / PROJECT</span>
-                        <span class="project-arrow text-lg text-[var(--text-muted)]" aria-hidden="true">&nearr;</span>
-                    </div>
-                    <div>
-                        <h3 class="project-title text-xl sm:text-2xl font-semibold">EcoSort_AI</h3>
-                        <p class="text-xs font-mono-label uppercase tracking-wider text-[var(--text-muted)] mt-2">
-                            Software &amp; AI Academic Project
-                        </p>
-                    </div>
-                </a>
-
-                <a href="https://github.com/KavyaMakwana2002" target="_blank" rel="noopener noreferrer"
-                   class="project-card p-7 flex flex-col justify-between gap-6">
-                    <div class="flex items-start justify-between gap-4">
-                        <span class="font-mono-label text-xs text-[var(--accent)]">04 / PROJECT</span>
-                        <span class="project-arrow text-lg text-[var(--text-muted)]" aria-hidden="true">&nearr;</span>
-                    </div>
-                    <div>
-                        <h3 class="project-title text-xl sm:text-2xl font-semibold">GUNI_ERP_Clone</h3>
-                        <p class="text-xs font-mono-label uppercase tracking-wider text-[var(--text-muted)] mt-2">
-                            Academic Software Project
-                        </p>
-                    </div>
-                </a>
-
-                <a href="https://github.com/KavyaMakwana2002" target="_blank" rel="noopener noreferrer"
-                   class="project-card p-7 flex flex-col justify-between gap-6">
-                    <div class="flex items-start justify-between gap-4">
-                        <span class="font-mono-label text-xs text-[var(--accent)]">05 / PROJECT</span>
-                        <span class="project-arrow text-lg text-[var(--text-muted)]" aria-hidden="true">&nearr;</span>
-                    </div>
-                    <div>
-                        <h3 class="project-title text-xl sm:text-2xl font-semibold">
-                            Intelligent-Faculty-Student-Academic-Collaboration-Platform
-                        </h3>
-                        <p class="text-xs font-mono-label uppercase tracking-wider text-[var(--text-muted)] mt-2">
-                            Software &amp; AI Academic Project
-                        </p>
-                    </div>
-                </a>
-
-                <a href="https://github.com/KavyaMakwana2002" target="_blank" rel="noopener noreferrer"
-                   class="project-card p-7 flex flex-col justify-between gap-6">
-                    <div class="flex items-start justify-between gap-4">
-                        <span class="font-mono-label text-xs text-[var(--accent)]">06 / PROJECT</span>
-                        <span class="project-arrow text-lg text-[var(--text-muted)]" aria-hidden="true">&nearr;</span>
-                    </div>
-                    <div>
-                        <h3 class="project-title text-xl sm:text-2xl font-semibold">Gujarat_Vision</h3>
-                        <p class="text-xs font-mono-label uppercase tracking-wider text-[var(--text-muted)] mt-2">
-                            Software &amp; AI Academic Project
-                        </p>
-                    </div>
-                </a>
-            </div>
-        </section>
-
-        <!-- 04. Achievements & Certifications -->
-        <section id="awards" class="reveal" aria-labelledby="awards-heading">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-5 border-b border-[var(--border)]">
-                <div>
-                    <p class="font-mono-label text-xs uppercase tracking-[0.2em] text-[var(--accent)] mb-2">04 / Recognition</p>
-                    <h2 id="awards-heading" class="font-serif-display text-4xl sm:text-5xl leading-none">
-                        Achievements &amp; <span class="italic">Certifications</span>
-                    </h2>
-                </div>
-                <p class="text-xs font-mono-label uppercase tracking-wider text-[var(--text-faint)]">
-                    Verified Credentials
-                </p>
-            </div>
-
-            <!-- Featured Achievement Spotlight -->
-            <article class="surface-card p-7 sm:p-9 mb-6 border-l-2 border-l-[var(--accent)]">
-                <p class="font-mono-label text-[11px] uppercase tracking-[0.2em] text-[var(--accent)] mb-2">
-                    Featured Achievement
-                </p>
-                <h3 class="text-xl sm:text-2xl font-semibold">
-                    Grand Finalist &ndash; Seva First Innovation Challenge: Solving Real World Challenges
-                </h3>
-                <p class="text-sm text-[var(--text-muted)] mt-2 max-w-3xl">
-                    Organized by SSIP, Government of Gujarat. Explored AI and web technologies through technical
-                    project development and hackathon activities.
-                </p>
-            </article>
-
-            <!-- Certifications Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <article class="surface-card p-5 flex items-start justify-between gap-4">
-                    <div>
-                        <h3 class="text-sm sm:text-base font-semibold">Web Development for Beginners</h3>
-                        <p class="font-mono-label text-xs text-[var(--text-muted)] mt-1">16 December 2025</p>
-                    </div>
-                    <span class="font-mono-label text-[11px] px-2.5 py-1 rounded-full bg-[var(--bg-card-alt)] border border-[var(--border)] text-[var(--accent)] shrink-0">
-                        Code: 9594817
-                    </span>
-                </article>
-
-                <article class="surface-card p-5 flex items-start justify-between gap-4">
-                    <div>
-                        <h3 class="text-sm sm:text-base font-semibold">Role of AI in Software Design and Development in 2026 &ndash; TOPS Technologies</h3>
-                        <p class="font-mono-label text-xs text-[var(--text-muted)] mt-1">03 October 2026</p>
-                    </div>
-                    <span class="font-mono-label text-[11px] px-2.5 py-1 rounded-full bg-[var(--bg-card-alt)] border border-[var(--border)] text-[var(--text-muted)] shrink-0">
-                        TOPS
-                    </span>
-                </article>
-
-                <article class="surface-card p-5 flex items-start justify-between gap-4">
-                    <div>
-                        <h3 class="text-sm sm:text-base font-semibold">Java for Beginners</h3>
-                        <p class="font-mono-label text-xs text-[var(--text-muted)] mt-1">20 August 2026</p>
-                    </div>
-                    <span class="font-mono-label text-[11px] px-2.5 py-1 rounded-full bg-[var(--bg-card-alt)] border border-[var(--border)] text-[var(--text-muted)] shrink-0">
-                        Java
-                    </span>
-                </article>
-
-                <article class="surface-card p-5 flex items-start justify-between gap-4">
-                    <div>
-                        <h3 class="text-sm sm:text-base font-semibold">Introduction to MS Excel</h3>
-                        <p class="font-mono-label text-xs text-[var(--text-muted)] mt-1">20 December 2025</p>
-                    </div>
-                    <span class="font-mono-label text-[11px] px-2.5 py-1 rounded-full bg-[var(--bg-card-alt)] border border-[var(--border)] text-[var(--accent)] shrink-0">
-                        Code: 9615325
-                    </span>
-                </article>
-
-                <article class="surface-card p-5 flex items-start justify-between gap-4">
-                    <div>
-                        <h3 class="text-sm sm:text-base font-semibold">Introduction to HTML</h3>
-                        <p class="font-mono-label text-xs text-[var(--text-muted)] mt-1">06 October 2025</p>
-                    </div>
-                    <span class="font-mono-label text-[11px] px-2.5 py-1 rounded-full bg-[var(--bg-card-alt)] border border-[var(--border)] text-[var(--accent)] shrink-0">
-                        Code: 9113522
-                    </span>
-                </article>
-
-                <article class="surface-card p-5 flex items-start justify-between gap-4">
-                    <div>
-                        <h3 class="text-sm sm:text-base font-semibold">Introduction to CSS</h3>
-                        <p class="font-mono-label text-xs text-[var(--text-muted)] mt-1">04 December 2025</p>
-                    </div>
-                    <span class="font-mono-label text-[11px] px-2.5 py-1 rounded-full bg-[var(--bg-card-alt)] border border-[var(--border)] text-[var(--accent)] shrink-0">
-                        Code: 9525280
-                    </span>
-                </article>
-            </div>
-        </section>
-
-        <!-- 05. Contact -->
-        <section id="contact" class="reveal" aria-labelledby="contact-heading">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-5 border-b border-[var(--border)]">
-                <div>
-                    <p class="font-mono-label text-xs uppercase tracking-[0.2em] text-[var(--accent)] mb-2">05 / Contact</p>
-                    <h2 id="contact-heading" class="font-serif-display text-4xl sm:text-5xl leading-none">
-                        Let's <span class="italic">Connect</span>
-                    </h2>
-                </div>
-                <p class="text-xs font-mono-label uppercase tracking-wider text-[var(--text-faint)]">
-                    Direct Channels
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <address class="lg:col-span-5 surface-card p-7 not-italic flex flex-col justify-between gap-6">
-                    <div class="space-y-5">
-                        <div>
-                            <p class="font-mono-label text-[11px] uppercase tracking-wider text-[var(--text-faint)]">Email</p>
-                            <a href="mailto:kavyamak11@gmail.com" class="text-base font-medium hover:text-[var(--accent)] transition break-all">
-                                kavyamak11@gmail.com
-                            </a>
-                        </div>
-                        <div>
-                            <p class="font-mono-label text-[11px] uppercase tracking-wider text-[var(--text-faint)]">Phone</p>
-                            <a href="tel:+919824929296" class="text-base font-medium hover:text-[var(--accent)] transition">
-                                +91 98249 29296
-                            </a>
-                        </div>
-                        <div>
-                            <p class="font-mono-label text-[11px] uppercase tracking-wider text-[var(--text-faint)]">Location</p>
-                            <p class="text-base font-medium">Jam Khambhaliya, Dwarka</p>
-                        </div>
-                    </div>
-
-                    <div class="pt-5 border-t border-[var(--border)] flex flex-wrap gap-3">
-                        <a href="https://linkedin.com/in/kavya-makwana-21a69a368" target="_blank" rel="noopener noreferrer"
-                           class="btn-outline px-4 py-2 text-xs font-mono-label uppercase tracking-wider">
-                            LinkedIn &nearr;
-                        </a>
-                        <a href="https://github.com/KavyaMakwana2002" target="_blank" rel="noopener noreferrer"
-                           class="btn-outline px-4 py-2 text-xs font-mono-label uppercase tracking-wider">
-                            GitHub &nearr;
-                        </a>
-                    </div>
-                </address>
-
-                <form id="contact-form" class="lg:col-span-7 surface-card p-7 space-y-5" action="#" method="post">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label for="name" class="block font-mono-label text-[11px] uppercase tracking-wider text-[var(--text-faint)] mb-1.5">Name</label>
-                            <input type="text" id="name" name="name" placeholder="Your name" required class="editorial-input">
-                        </div>
-                        <div>
-                            <label for="email" class="block font-mono-label text-[11px] uppercase tracking-wider text-[var(--text-faint)] mb-1.5">Email</label>
-                            <input type="email" id="email" name="email" placeholder="your@email.com" required class="editorial-input">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label for="message" class="block font-mono-label text-[11px] uppercase tracking-wider text-[var(--text-faint)] mb-1.5">Message</label>
-                        <textarea id="message" name="message" rows="4" placeholder="Write your message..." required class="editorial-input resize-y"></textarea>
-                    </div>
-
-                    <button type="submit" class="btn-primary px-7 py-3 text-sm cursor-pointer">
-                        Send Message &rarr;
-                    </button>
-
-                    <p id="form-status" class="hidden text-xs text-[var(--accent)]">
-                        Thank you! Your message has been recorded. You can also reach out directly at kavyamak11@gmail.com.
-                    </p>
-                </form>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- ============================================================
-         Footer (Extra bottom padding for floating capsule navbar)
-         ============================================================ -->
-    <footer class="relative z-10 max-w-6xl mx-auto px-6 sm:px-10 pt-8 pb-28 border-t border-[var(--border)]">
+    <!-- Footer -->
+    <footer class="relative z-10 w-full max-w-6xl mx-auto px-6 sm:px-10 pt-8 pb-28 border-t border-[var(--border)]">
         <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
             <p>&copy; 2026 Kavya Makwana. All rights reserved.</p>
             <div class="flex items-center gap-6 font-mono-label uppercase tracking-wider">
                 <a href="https://github.com/KavyaMakwana2002" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] transition">GitHub</a>
                 <a href="https://linkedin.com/in/kavya-makwana-21a69a368" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] transition">LinkedIn</a>
-                <a href="#home" class="hover:text-[var(--accent)] transition">Top &uarr;</a>
+                <a href="#top" class="hover:text-[var(--accent)] transition">Top &uarr;</a>
             </div>
         </div>
     </footer>
 
-    <!-- ============================================================
-         Floating Capsule Bottom Navbar (Flexbox, Icon + Label)
-         ============================================================ -->
+    <!-- Floating Capsule Bottom Navbar -->
     <nav aria-label="Primary Navigation" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-[96vw]">
         <div class="capsule-dock">
-            <a href="#home" data-section="home" class="dock-link active">
+            <a href="index.html" class="dock-link active" aria-current="page">
                 <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1v-9.5z"/>
                 </svg>
                 <span class="dock-label">Home</span>
             </a>
-
-            <a href="#about" data-section="about" class="dock-link">
+            <a href="about.html" class="dock-link">
                 <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM4 20a8 8 0 0116 0"/>
                 </svg>
                 <span class="dock-label">About</span>
             </a>
-
-            <a href="#skills" data-section="skills" class="dock-link">
+            <a href="skills.html" class="dock-link">
                 <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-4 3 4 3m8-6l4 3-4 3m-5 2l2-10"/>
                 </svg>
                 <span class="dock-label">Skills</span>
             </a>
-
-            <a href="#projects" data-section="projects" class="dock-link">
+            <a href="projects.html" class="dock-link">
                 <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h14a2 2 0 012 2v11a2 2 0 01-2 2H5a2 2 0 01-2-2V7zm6-2V4a1 1 0 011-1h4a1 1 0 011 1v1"/>
                 </svg>
                 <span class="dock-label">Projects</span>
             </a>
-
-            <a href="#awards" data-section="awards" class="dock-link">
+            <a href="awards.html" class="dock-link">
                 <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2v10z"/>
                 </svg>
                 <span class="dock-label">Awards</span>
             </a>
-
-            <a href="#contact" data-section="contact" class="dock-link">
+            <a href="contact.html" class="dock-link">
                 <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7zm0 0l9 6 9-6"/>
                 </svg>

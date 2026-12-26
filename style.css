@@ -203,6 +203,35 @@ body {
     background-color: var(--accent-soft);
 }
 
+/* Circular Frosted Social Icon Buttons (Matches User Screenshot) */
+.social-circle-btn {
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 9999px;
+    background-color: var(--dock-bg);
+    border: 1px solid var(--dock-border);
+    color: var(--dock-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.social-circle-btn--linkedin {
+    color: #9e542a;
+}
+
+body.light-theme .social-circle-btn--linkedin {
+    color: #d49b63;
+}
+
+.social-circle-btn:hover {
+    transform: translateY(-2px) scale(1.04);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
 /* ============================================================
    Floating Capsule Bottom Navbar (Matches User Screenshot)
    ============================================================ */
@@ -283,6 +312,22 @@ body {
 .editorial-input:focus {
     outline: none;
     border-color: var(--accent);
+}
+
+/* Page transition on multi-page navigation */
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-enter {
+    animation: pageFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* Scroll Reveal */

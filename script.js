@@ -1,77 +1,65 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // 1. Minimal Curtain Preloader
+    // 1. Minimal Curtain Preloader (runs on Home page)
     const preloader = document.getElementById("preloader");
     const preloaderLine = document.getElementById("preloader-line");
 
-    if (preloaderLine) {
+    if (preloader && preloaderLine) {
         requestAnimationFrame(() => {
             preloaderLine.classList.add("expand");
         });
+
+        setTimeout(() => {
+            preloader.classList.add("curtain-up");
+        }, 700);
     }
 
-    setTimeout(() => {
-        if (preloader) {
-            preloader.classList.add("curtain-up");
-        }
-    }, 750);
-
-    // 2. Theme Toggle (Deep Espresso <-> Warm Paper)
+    // 2. Theme Toggle (Deep Espresso <-> Warm Paper, persisted across pages)
     const themeBtn = document.getElementById("theme-toggle");
     const themeLabel = document.getElementById("theme-label");
 
-    function applyTheme(isLight) {
-        document.body.classList.toggle("light-theme", isLight);
+    function syncThemeLabel() {
+        const isLight = document.body.classList.contains("light-theme");
         if (themeLabel) {
             themeLabel.textContent = isLight ? "Dark" : "Light";
         }
     }
 
-    const savedTheme = localStorage.getItem("portfolio-theme");
-    if (savedTheme === "light") {
-        applyTheme(true);
-    }
+    syncThemeLabel();
 
     if (themeBtn) {
         themeBtn.addEventListener("click", () => {
             const isLight = !document.body.classList.contains("light-theme");
-            applyTheme(isLight);
+            document.body.classList.toggle("light-theme", isLight);
             localStorage.setItem("portfolio-theme", isLight ? "light" : "dark");
+            syncThemeLabel();
         });
     }
 
     // 3. Scroll Reveal Animations
     const revealTargets = document.querySelectorAll(".reveal");
-    const revealObserver = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("is-visible");
-                    revealObserver.unobserve(entry.target);
-                }
-            });
-        },
-        { threshold: 0.1 }
-    );
-    revealTargets.forEach((el) => revealObserver.observe(el));
+    if (revealTargets.length > 0) {
+        const revealObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.05 }
+        );
+        revealTargets.forEach((el) => revealObserver.observe(el));
+    }
 
-    // 4. Floating Capsule Dock Active Section Highlight
-    const navSections = document.querySelectorAll("header[id], section[id]");
-    const dockLinks = document.querySelectorAll(".dock-link[data-section]");
-
-    const activeObserver = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    const id = entry.target.getAttribute("id");
-                    dockLinks.forEach((link) => {
-                        link.classList.toggle("active", link.dataset.section === id);
-                    });
-                }
-            });
-        },
-        { rootMargin: "-38% 0px -48% 0px" }
-    );
-    navSections.forEach((sec) => activeObserver.observe(sec));
+    // 4. Multi-page Active Capsule Dock Highlight
+    const currentFile = window.location.pathname.split("/").pop() || "index.html";
+    document.querySelectorAll(".dock-link[href]").forEach((link) => {
+        const target = link.getAttribute("href");
+        if (target === currentFile) {
+            link.classList.add("active");
+        }
+    });
 
     // 5. Contact Form Feedback
     const form = document.getElementById("contact-form");

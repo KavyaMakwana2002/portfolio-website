@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Kavya Makwana — Email, Phone, Location, GitHub & LinkedIn">
+    <title>Contact | Kavya Makwana</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased relative min-h-screen flex flex-col justify-between" id="top">
+    <script>if (localStorage.getItem("portfolio-theme") === "light") document.body.classList.add("light-theme");</script>
+
+    <div class="bg-architectural-grid fixed inset-0 pointer-events-none z-0" aria-hidden="true"></div>
+
+    <!-- Top Utility Bar -->
+    <div class="relative z-10 w-full max-w-6xl mx-auto px-6 sm:px-10 pt-6 flex items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2.5 group">
+            <span class="w-2 h-2 rounded-full bg-[var(--sage)]" aria-hidden="true"></span>
+            <span class="font-mono-label text-xs tracking-wider uppercase text-[var(--text-muted)] group-hover:text-[var(--accent)] transition">
+                Kavya Makwana
+            </span>
+        </a>
+
+        <div class="flex items-center gap-3 text-xs font-mono-label uppercase tracking-wider">
+            <a href="https://github.com/KavyaMakwana2002" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile"
+               class="social-circle-btn">
+                <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                    <path d="M9 18c-4.51 2-5-2-7-2"/>
+                </svg>
+            </a>
+            <a href="https://linkedin.com/in/kavya-makwana-21a69a368" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile"
+               class="social-circle-btn social-circle-btn--linkedin">
+                <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                    <rect width="4" height="12" x="2" y="9"/>
+                    <circle cx="4" cy="4" r="2"/>
+                </svg>
+            </a>
+            <button id="theme-toggle" type="button" aria-label="Toggle Light or Dark theme"
+                    class="px-3.5 py-1.5 rounded-full border border-[var(--border-strong)] text-[var(--text)] hover:border-[var(--accent)] transition cursor-pointer">
+                <span id="theme-label">Light</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Contact Page Content -->
+    <main class="page-enter relative z-10 w-full max-w-6xl mx-auto px-6 sm:px-10 py-14 sm:py-20 flex-1">
+        <section aria-labelledby="contact-heading">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-5 border-b border-[var(--border)]">
+                <div>
+                    <p class="font-mono-label text-xs uppercase tracking-[0.2em] text-[var(--accent)] mb-2">05 / Contact</p>
+                    <h1 id="contact-heading" class="font-serif-display text-4xl sm:text-6xl leading-none">
+                        Let's <span class="italic">Connect</span>
+                    </h1>
+                </div>
+                <p class="text-xs font-mono-label uppercase tracking-wider text-[var(--text-faint)]">
+                    Direct Channels
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <address class="lg:col-span-5 surface-card p-7 not-italic flex flex-col justify-between gap-6">
+                    <div class="space-y-5">
+                        <div>
+                            <p class="font-mono-label text-[11px] uppercase tracking-wider text-[var(--text-faint)]">Name</p>
+                            <p class="text-base font-medium">Kavya Makwana</p>
+                        </div>
+                        <div>
+                            <p class="font-mono-label text-[11px] uppercase tracking-wider text-[var(--text-faint)]">Email</p>
+                            <a href="mailto:kavyamak11@gmail.com" class="text-base font-medium hover:text-[var(--accent)] transition break-all">
+                                kavyamak11@gmail.com
+                            </a>
+                        </div>
+                        <div>
+                            <p class="font-mono-label text-[11px] uppercase tracking-wider text-[var(--text-faint)]">Phone</p>
+                            <a href="tel:+919824929296" class="text-base font-medium hover:text-[var(--accent)] transition">
+                                +91 98249 29296
+                            </a>
+                        </div>
+                        <div>
+                            <p class="font-mono-label text-[11px] uppercase tracking-wider text-[var(--text-faint)]">Location</p>
+                            <p class="text-base font-medium">Jam Khambhaliya, Dwarka</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-5 border-t border-[var(--border)] flex flex-wrap items-center gap-3">
+                        <a href="https://github.com/KavyaMakwana2002" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile"
+                           class="social-circle-btn">
+                            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                                <path d="M9 18c-4.51 2-5-2-7-2"/>
+                            </svg>
+                        </a>
+                        <a href="https://linkedin.com/in/kavya-makwana-21a69a368" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile"
+                           class="social-circle-btn social-circle-btn--linkedin">
+                            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                                <rect width="4" height="12" x="2" y="9"/>
+                                <circle cx="4" cy="4" r="2"/>
+                            </svg>
+                        </a>
+                    </div>
+                </address>
+
+                <form id="contact-form" class="lg:col-span-7 surface-card p-7 space-y-5" action="#" method="post">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="name" class="block font-mono-label text-[11px] uppercase tracking-wider text-[var(--text-faint)] mb-1.5">Name</label>
+                            <input type="text" id="name" name="name" placeholder="Your name" required class="editorial-input">
+                        </div>
+                        <div>
+                            <label for="email" class="block font-mono-label text-[11px] uppercase tracking-wider text-[var(--text-faint)] mb-1.5">Email</label>
+                            <input type="email" id="email" name="email" placeholder="your@email.com" required class="editorial-input">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="message" class="block font-mono-label text-[11px] uppercase tracking-wider text-[var(--text-faint)] mb-1.5">Message</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Write your message..." required class="editorial-input resize-y"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary px-7 py-3 text-sm cursor-pointer">
+                        Send Message &rarr;
+                    </button>
+
+                    <p id="form-status" class="hidden text-xs text-[var(--accent)]">
+                        Thank you! Your message has been recorded. You can also reach out directly at kavyamak11@gmail.com.
+                    </p>
+                </form>
+            </div>
+
+            <div class="mt-10 flex justify-between items-center pt-6 border-t border-[var(--border)] text-xs font-mono-label uppercase tracking-wider">
+                <a href="awards.html" class="text-[var(--text-muted)] hover:text-[var(--accent)] transition">&larr; Awards</a>
+                <a href="index.html" class="text-[var(--accent)] hover:underline">Back to Home &rarr;</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 w-full max-w-6xl mx-auto px-6 sm:px-10 pt-8 pb-28 border-t border-[var(--border)]">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
+            <p>&copy; 2026 Kavya Makwana. All rights reserved.</p>
+            <div class="flex items-center gap-6 font-mono-label uppercase tracking-wider">
+                <a href="https://github.com/KavyaMakwana2002" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] transition">GitHub</a>
+                <a href="https://linkedin.com/in/kavya-makwana-21a69a368" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] transition">LinkedIn</a>
+                <a href="#top" class="hover:text-[var(--accent)] transition">Top &uarr;</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Capsule Bottom Navbar -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-[96vw]">
+        <div class="capsule-dock">
+            <a href="index.html" class="dock-link">
+                <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1v-9.5z"/>
+                </svg>
+                <span class="dock-label">Home</span>
+            </a>
+            <a href="about.html" class="dock-link">
+                <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM4 20a8 8 0 0116 0"/>
+                </svg>
+                <span class="dock-label">About</span>
+            </a>
+            <a href="skills.html" class="dock-link">
+                <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-4 3 4 3m8-6l4 3-4 3m-5 2l2-10"/>
+                </svg>
+                <span class="dock-label">Skills</span>
+            </a>
+            <a href="projects.html" class="dock-link">
+                <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h14a2 2 0 012 2v11a2 2 0 01-2 2H5a2 2 0 01-2-2V7zm6-2V4a1 1 0 011-1h4a1 1 0 011 1v1"/>
+                </svg>
+                <span class="dock-label">Projects</span>
+            </a>
+            <a href="awards.html" class="dock-link">
+                <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2v10z"/>
+                </svg>
+                <span class="dock-label">Awards</span>
+            </a>
+            <a href="contact.html" class="dock-link active" aria-current="page">
+                <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7zm0 0l9 6 9-6"/>
+                </svg>
+                <span class="dock-label">Contact</span>
+            </a>
+        </div>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
