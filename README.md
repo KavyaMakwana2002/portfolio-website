@@ -52,31 +52,6 @@ My_Portfolio/
 
 ---
 
-## 🚀 Getting Started
-
-### 1. Clone the repository
-```bash
-git clone https://github.com/KavyaMakwana2002/portfolio-website.git
-cd portfolio-website
-```
-
-### 2. Open locally
-Open `index.html` in your browser:
-
-```bash
-# On Windows
-start index.html
-
-# Or double-click index.html
-```
-
-### 3. Customize
-- Edit the HTML pages (`index.html`, `about.html`, `skills.html`, `projects.html`, `awards.html`, `contact.html`) to update content
-- Edit `style.css` to adjust CSS variables, colors, typography, and spacing
-- Edit `script.js` to customize preloader timing, theme behavior, or form handling
-
----
-
 ## 📸 Pages Included
 
 | Page | Description |
